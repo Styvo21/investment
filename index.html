@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Pesa Pap | Grow Your Money with 10% Returns</title>
+  <!-- Google Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Chart.js CDN for visual charts -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      background: #f4f7fc;
+      color: #1e2a3e;
+      scroll-behavior: smooth;
+    }
+
+    /* fintech colors: dark blue, green, white */
+    :root {
+      --primary-dark: #0a2b3e;
+      --primary-green: #0f8b5c;
+      --primary-green-light: #10b981;
+      --accent-blue: #1e40af;
+      --light-bg: #ffffff;
+      --gray-light: #eef2f6;
+      --text-muted: #4b5563;
+      --shadow-sm: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.02);
+      --shadow-md: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 10px 10px -5px rgba(0, 0, 0, 0.01);
+    }
+
+    /* Layout */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Navbar */
+    .navbar {
+      background: white;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(2px);
+    }
+    .nav-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0;
+    }
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+    .logo span {
+      color: var(--primary-green);
+    }
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+    }
+    .btn-outline {
+      border: 1.5px solid var(--primary-dark);
+      background: transparent;
+      padding: 0.5rem 1.2rem;
+      border-radius: 40px;
+      font-weight: 600;
+      transition: 0.2s;
+      cursor: pointer;
+    }
+    .btn-outline:hover {
+      background: var(--primary-dark);
+      color: white;
+    }
+    .btn-primary {
+      background: var(--primary-green);
+      color: white;
+      border: none;
+      padding: 0.5rem 1.5rem;
+      border-radius: 40px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .btn-primary:hover {
+      background: #0a6e48;
+      transform: translateY(-1px);
+    }
+
+    /* Buttons */
+    button, .fake-link {
+      cursor: pointer;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 4rem 0 3rem;
+      background: linear-gradient(135deg, #ffffff 0%, #eef2ff 100%);
+    }
+    .hero-grid {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+    .hero-text {
+      flex: 1;
+    }
+    .hero-text h1 {
+      font-size: 3rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      line-height: 1.2;
+    }
+    .hero-text p {
+      font-size: 1.2rem;
+      margin: 1.5rem 0;
+      color: #2c3e50;
+    }
+    .btn-group {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .hero-stats {
+      flex: 0.8;
+      background: white;
+      border-radius: 32px;
+      padding: 2rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    /* Cards & forms */
+    .card {
+      background: white;
+      border-radius: 28px;
+      padding: 1.8rem;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.2s;
+    }
+
+    .form-group {
+      margin-bottom: 1.2rem;
+    }
+    label {
+      font-weight: 500;
+      display: block;
+      margin-bottom: 0.4rem;
+    }
+    input, textarea, select {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border: 1px solid #cfdfe8;
+      border-radius: 20px;
+      font-size: 1rem;
+      outline: none;
+      transition: 0.2s;
+    }
+    input:focus {
+      border-color: var(--primary-green);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+    }
+
+    /* Dashboard Grid */
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.8rem;
+      margin-top: 2rem;
+    }
+    .stat-card {
+      background: white;
+      border-radius: 24px;
+      padding: 1.5rem;
+      text-align: center;
+    }
+    .progress-bar {
+      background: #e2e8f0;
+      border-radius: 40px;
+      height: 12px;
+      margin: 1rem 0;
+      overflow: hidden;
+    }
+    .progress-fill {
+      background: var(--primary-green);
+      width: 0%;
+      height: 100%;
+      border-radius: 40px;
+    }
+    .investment-item {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px solid #edf2f7;
+      padding: 0.8rem 0;
+    }
+    .badge {
+      background: #e6f7ec;
+      color: #0f8b5c;
+      padding: 0.2rem 0.7rem;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .warning-text {
+      color: #b91c1c;
+      font-size: 0.8rem;
+    }
+    footer {
+      background: var(--primary-dark);
+      color: white;
+      padding: 2rem 0;
+      margin-top: 3rem;
+    }
+    .whatsapp-float {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #25D366;
+      color: white;
+      border-radius: 50px;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: bold;
+      z-index: 99;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      text-decoration: none;
+    }
+    @media (max-width: 768px) {
+      .hero-text h1 { font-size: 2rem; }
+      .nav-flex { flex-direction: column; gap: 1rem; }
+      .container { padding: 0 1rem; }
+    }
+    .hidden-page { display: none; }
+    .active-page { display: block; }
+    .admin-badge {
+      background: #f97316;
+      color: white;
+      font-size: 0.7rem;
+      border-radius: 30px;
+      padding: 0.2rem 0.6rem;
+    }
+  </style>
+</head>
+<body>
+
+<!-- WhatsApp Fixed Support -->
+<a href="https://wa.me/254107671832" class="whatsapp-float" target="_blank">
+  <i class="fab fa-whatsapp fa-lg"></i> Need Help?
+</a>
+
+<div class="navbar">
+  <div class="container nav-flex">
+    <div class="logo">Pesa<span>Pap</span></div>
+    <div class="nav-links">
+      <button class="btn-outline" id="navLoginBtn">Login</button>
+      <button class="btn-primary" id="navSignupBtn">Start Investing</button>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN PAGES -->
+<!-- Landing Page (Home) -->
+<div id="landingPage" class="active-page">
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-text">
+        <h1>Grow Your Money with Pesa Pap</h1>
+        <p>Earn a fixed <strong>10% return</strong> on every investment. Simple, transparent, and secure. Start with as little as KSh 1,000.</p>
+        <div class="btn-group">
+          <button class="btn-primary" id="heroStartBtn">Start Investing</button>
+          <button class="btn-outline" id="heroLoginBtn">Login</button>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <i class="fas fa-chart-line" style="font-size: 2rem; color: var(--primary-green);"></i>
+        <h3>Why Pesa Pap?</h3>
+        <p>✔️ Guaranteed 10% profit<br>✔️ Till: 3782242 (M-PESA)<br>✔️ Daily growth tracking<br>✔️ Fast withdrawals</p>
+      </div>
+    </div>
+  </section>
+  <div class="container" style="padding-bottom: 2rem;">
+    <div style="display: flex; gap: 2rem; flex-wrap: wrap; margin: 2rem 0;">
+      <div class="card" style="flex:1;">
+        <i class="fas fa-shield-alt fa-2x" style="color:var(--primary-green);"></i>
+        <h3>Secure & Regulated</h3>
+        <p>Your funds are protected with SSL encryption and secure login monitoring.</p>
+      </div>
+      <div class="card" style="flex:1;">
+        <i class="fas fa-calculator fa-2x" style="color:var(--primary-green);"></i>
+        <h3>10% Fixed Return</h3>
+        <p>Invest any amount, get 10% profit upon maturity (30-day cycle).</p>
+      </div>
+      <div class="card" style="flex:1;">
+        <i class="fas fa-phone-alt fa-2x" style="color:var(--primary-green);"></i>
+        <h3>Support 24/7</h3>
+        <p>Call/WhatsApp: +254 107 671832 & email support@pesapap.co.ke</p>
+      </div>
+    </div>
+    <!-- FAQs -->
+    <div class="card" style="margin-bottom: 2rem;">
+      <h3>Frequently Asked Questions</h3>
+      <p><strong>How does 10% return work?</strong> – Every investment matures in 30 days with 10% profit added.</p>
+      <p><strong>Payment method?</strong> – Pay via M-PESA Till Number 3782242 and upload payment proof.</p>
+      <p><strong>When does profit show?</strong> – After admin confirms payment, investment starts & profit grows daily.</p>
+      <p><strong>Is my money safe?</strong> – Yes, secure platform with encrypted data and manual verification.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Auth Pages (Login / Signup) and Dashboard share wrapper -->
+<div id="authContainer" class="hidden-page">
+  <div class="container" style="max-width: 500px; margin: 3rem auto;">
+    <div class="card" id="authCard">
+      <!-- dynamic login or signup -->
+    </div>
+  </div>
+</div>
+
+<!-- Dashboard (after login) -->
+<div id="dashboardPage" class="hidden-page">
+  <div class="container" style="margin-top: 2rem;">
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;">
+      <h2>📊 My Investment Dashboard</h2>
+      <button id="logoutBtnDashboard" class="btn-outline" style="background:#f3f4f6;">Logout</button>
+    </div>
+    <!-- Stats Cards -->
+    <div class="dashboard-grid">
+      <div class="stat-card"><i class="fas fa-wallet fa-2x"></i><h3>Total Invested</h3><h2 id="totalInvestedDisplay">KSh 0</h2></div>
+      <div class="stat-card"><i class="fas fa-chart-simple"></i><h3>Expected Profit (10%)</h3><h2 id="expectedProfitDisplay">KSh 0</h2></div>
+      <div class="stat-card"><i class="fas fa-arrow-trend-up"></i><h3>Current Balance Growth</h3><div class="progress-bar"><div id="growthProgressFill" class="progress-fill" style="width:0%"></div></div><span id="growthPercentLabel">0%</span> <span id="balanceGrowthValue">KSh 0</span></div>
+    </div>
+    <!-- Investment Calculator -->
+    <div class="card" style="margin: 1.5rem 0;">
+      <h3>💰 Investment Calculator (10% profit)</h3>
+      <div class="form-group">
+        <label>Enter Amount (KSh)</label>
+        <input type="number" id="calcAmount" placeholder="e.g., 10000" value="10000">
+      </div>
+      <div style="background:#eef2ff; padding: 1rem; border-radius: 24px;">
+        <p><strong>Total Return after 30 days:</strong> <span id="calcReturn">KSh 11,000</span></p>
+        <p><i class="fas fa-info-circle"></i> You earn 10% profit = <span id="calcProfitSpan">KSh 1,000</span></p>
+      </div>
+    </div>
+
+    <!-- Payment Section (Till Number) -->
+    <div class="card" style="margin: 1.5rem 0;" id="paymentSection">
+      <h3><i class="fas fa-mobile-alt"></i> Make Payment via M-PESA</h3>
+      <p><strong>Lipa na M-PESA Till Number:</strong> <span id="tillNumberDisplay" style="background:#eef2f6; padding:0.3rem 0.8rem; border-radius:30px;">3782242</span></p>
+      <p>Steps: 1. Go to M-PESA → Lipa na M-PESA → Buy Goods & Services → Enter Till <strong>3782242</strong> → Enter Amount → Complete.</p>
+      <p>2. Take a screenshot of the transaction receipt.</p>
+      <div class="form-group">
+        <label>Upload Payment Proof (Screenshot)</label>
+        <input type="file" id="paymentProof" accept="image/*">
+        <button id="submitPaymentBtn" class="btn-primary" style="margin-top: 0.8rem;">Submit for Verification</button>
+      </div>
+      <div id="paymentStatusMsg" class="warning-text" style="margin-top:0.5rem;"></div>
+    </div>
+
+    <!-- Investment History -->
+    <div class="card">
+      <h3>📜 Investment History</h3>
+      <div id="investmentHistoryList">No investments yet. Submit payment to start.</div>
+    </div>
+
+    <!-- Admin Panel (visible only to admin user) -->
+    <div id="adminPanelSection" class="card hidden-page" style="margin-top: 2rem; border: 2px solid #f97316;">
+      <h3>🔧 Admin Panel <span class="admin-badge">Admin Access</span></h3>
+      <div class="form-group">
+        <label>Update Till Number (Admin)</label>
+        <input type="text" id="adminTillInput" placeholder="New Till Number">
+        <button id="updateTillAdminBtn" class="btn-primary" style="margin-top: 0.5rem;">Update Till</button>
+      </div>
+      <h4>Pending Payments</h4>
+      <div id="pendingPaymentsList"></div>
+      <h4>All User Investments</h4>
+      <div id="allInvestmentsList"></div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="container" style="text-align: center;">
+    <p>&copy; 2025 Pesa Pap – Trusted investment platform. Email: support@pesapap.co.ke | Call/WhatsApp: +254107671832</p>
+  </div>
+</footer>
+
+<script>
+  // ---------- STORAGE & GLOBAL STATE ----------
+  let users = JSON.parse(localStorage.getItem('pesapap_users')) || [];
+  let investments = JSON.parse(localStorage.getItem('pesapap_investments')) || [];
+  let platformTill = localStorage.getItem('pesapap_till') || '3782242';
+  let currentUser = null; // store logged in user email
+
+  // Helper: Save to localStorage
+  function saveData() {
+    localStorage.setItem('pesapap_users', JSON.stringify(users));
+    localStorage.setItem('pesapap_investments', JSON.stringify(investments));
+    localStorage.setItem('pesapap_till', platformTill);
+  }
+
+  // Investment Logic: Add new investment (after admin approval)
+  function addInvestment(userEmail, amount, proofUrl = 'manual_proof.jpg') {
+    const profit = amount * 0.1;
+    const totalReturn = amount + profit;
+    const startDate = new Date();
+    const maturityDate = new Date();
+    maturityDate.setDate(startDate.getDate() + 30);
+    const newInv = {
+      id: Date.now(),
+      userEmail,
+      amount,
+      profit,
+      totalReturn,
+      startDate: startDate.toISOString(),
+      maturityDate: maturityDate.toISOString(),
+      status: 'active', // active, completed
+      proofUrl,
+      verified: true,   // after admin approval, auto-verify for simplicity but we add via admin
+      dailyGrowth: 0
+    };
+    investments.push(newInv);
+    saveData();
+    return newInv;
+  }
+
+  // Update growth progress for dashboard
+  function computeGrowthForInvestment(inv) {
+    const now = new Date();
+    const start = new Date(inv.startDate);
+    const end = new Date(inv.maturityDate);
+    if (now >= end) return 100;
+    const totalDuration = end - start;
+    const elapsed = now - start;
+    let percent = Math.min(100, Math.max(0, (elapsed / totalDuration) * 100));
+    return percent;
+  }
+
+  // get current user investments
+  function getUserInvestments(email) {
+    return investments.filter(inv => inv.userEmail === email);
+  }
+
+  // Update dashboard UI
+  function renderDashboard() {
+    if (!currentUser) return;
+    const userInvests = getUserInvestments(currentUser.email);
+    let totalInvested = 0, totalProfit = 0, totalGrowthPercent = 0;
+    let activeCount = 0;
+    let overallGrowthWeight = 0;
+    userInvests.forEach(inv => {
+      totalInvested += inv.amount;
+      totalProfit += inv.profit;
+      const growth = computeGrowthForInvestment(inv);
+      if (inv.status === 'active') {
+        overallGrowthWeight += growth * inv.amount;
+        activeCount += inv.amount;
+      }
+    });
+    const avgGrowth = activeCount > 0 ? overallGrowthWeight / activeCount : 0;
+    const currentBalanceVal = totalInvested + (totalProfit * (avgGrowth/100));
+    document.getElementById('totalInvestedDisplay').innerHTML = `KSh ${totalInvested.toLocaleString()}`;
+    document.getElementById('expectedProfitDisplay').innerHTML = `KSh ${totalProfit.toLocaleString()}`;
+    const growthPercent = avgGrowth;
+    document.getElementById('growthProgressFill').style.width = `${growthPercent}%`;
+    document.getElementById('growthPercentLabel').innerHTML = `${Math.floor(growthPercent)}% grown`;
+    document.getElementById('balanceGrowthValue').innerHTML = `KSh ${Math.floor(currentBalanceVal).toLocaleString()}`;
+
+    // Investment history
+    const historyDiv = document.getElementById('investmentHistoryList');
+    if (userInvests.length === 0) historyDiv.innerHTML = '<p>No investments yet. Submit a payment.</p>';
+    else {
+      historyDiv.innerHTML = userInvests.map(inv => {
+        const maturity = new Date(inv.maturityDate).toLocaleDateString();
+        return `<div class="investment-item"><span><strong>KSh ${inv.amount.toLocaleString()}</strong> +10% profit</span><span>Maturity: ${maturity}</span><span class="badge">${inv.status === 'active' ? 'Active' : 'Completed'}</span></div>`;
+      }).join('');
+    }
+    // calculator realtime
+    updateCalculator();
+    // update till number display
+    document.getElementById('tillNumberDisplay').innerText = platformTill;
+
+    // admin panel rendering
+    const isAdmin = (currentUser.email === 'admin@pesapap.co.ke');
+    const adminSection = document.getElementById('adminPanelSection');
+    if (isAdmin) {
+      adminSection.classList.remove('hidden-page');
+      renderAdminPanel();
+    } else {
+      adminSection.classList.add('hidden-page');
+    }
+  }
+
+  function updateCalculator() {
+    const amount = parseFloat(document.getElementById('calcAmount').value) || 0;
+    const profit = amount * 0.1;
+    const total = amount + profit;
+    document.getElementById('calcReturn').innerHTML = `KSh ${total.toLocaleString()}`;
+    document.getElementById('calcProfitSpan').innerHTML = `KSh ${profit.toLocaleString()}`;
+  }
+
+  function renderAdminPanel() {
+    if (!currentUser || currentUser.email !== 'admin@pesapap.co.ke') return;
+    const pendingList = document.getElementById('pendingPaymentsList');
+    const allInvList = document.getElementById('allInvestmentsList');
+    // pending payments: we'll store temporary unverified "payment_requests"
+    let paymentRequests = JSON.parse(localStorage.getItem('pesapap_payment_requests')) || [];
+    if(paymentRequests.length === 0) pendingList.innerHTML = '<p>No pending verifications.</p>';
+    else {
+      pendingList.innerHTML = paymentRequests.map((req, idx) => `
+        <div style="border-bottom:1px solid #ccc; padding:8px;"><b>User:</b> ${req.userEmail}<br><b>Amount:</b> KSh ${req.amount}<br><b>Proof:</b> ${req.proofName || 'uploaded'}<br>
+        <button class="btn-primary" style="margin-top:5px;" onclick="approvePayment('${req.id}')">Approve Investment</button>
+        <button class="btn-outline" onclick="rejectPayment('${req.id}')">Reject</button></div>
+      `).join('');
+    }
+    allInvList.innerHTML = investments.map(inv => `<div class="investment-item">${inv.userEmail} invested KSh ${inv.amount} → profit 10% (${inv.status})</div>`).join('');
+  }
+
+  window.approvePayment = function(requestId) {
+    let paymentRequests = JSON.parse(localStorage.getItem('pesapap_payment_requests')) || [];
+    const request = paymentRequests.find(r => r.id == requestId);
+    if(request) {
+      addInvestment(request.userEmail, request.amount, request.proofName);
+      paymentRequests = paymentRequests.filter(r => r.id != requestId);
+      localStorage.setItem('pesapap_payment_requests', JSON.stringify(paymentRequests));
+      renderDashboard();
+      alert('Investment approved & activated!');
+    }
+  };
+  window.rejectPayment = function(requestId) {
+    let paymentRequests = JSON.parse(localStorage.getItem('pesapap_payment_requests')) || [];
+    paymentRequests = paymentRequests.filter(r => r.id != requestId);
+    localStorage.setItem('pesapap_payment_requests', JSON.stringify(paymentRequests));
+    renderDashboard();
+    alert('Payment request rejected.');
+  };
+
+  // Payment submit (client request)
+  function submitPaymentProof(amount, file) {
+    if(!currentUser) { alert("Please login first"); return false; }
+    if(!amount || amount <= 0) { alert("Enter valid amount in calculator first"); return false; }
+    let fileReader = new FileReader();
+    fileReader.onload = function(e) {
+      let paymentRequests = JSON.parse(localStorage.getItem('pesapap_payment_requests')) || [];
+      const newReq = {
+        id: Date.now().toString(),
+        userEmail: currentUser.email,
+        amount: amount,
+        proofName: file.name,
+        proofData: e.target.result.slice(0,100)
+      };
+      paymentRequests.push(newReq);
+      localStorage.setItem('pesapap_payment_requests', JSON.stringify(paymentRequests));
+      document.getElementById('paymentStatusMsg').innerHTML = 'Payment proof submitted! Awaiting admin approval.';
+      renderAdminPanel();
+    };
+    fileReader.readAsDataURL(file);
+    return true;
+  }
+
+  // Auth logic
+  function showAuthForm(mode) {
+    const authDiv = document.getElementById('authCard');
+    if(mode === 'login') {
+      authDiv.innerHTML = `<h2>Login to Pesa Pap</h2>
+      <div class="form-group"><label>Email</label><input type="email" id="loginEmail" placeholder="you@example.com"></div>
+      <div class="form-group"><label>Password</label><input type="password" id="loginPassword"></div>
+      <button id="doLoginBtn" class="btn-primary">Login</button>
+      <p style="margin-top:1rem;">No account? <button id="switchToSignup" class="btn-outline" style="padding:0.2rem 0.8rem;">Sign up</button></p>`;
+      document.getElementById('doLoginBtn')?.addEventListener('click', () => {
+        const email = document.getElementById('loginEmail').value;
+        const pass = document.getElementById('loginPassword').value;
+        const user = users.find(u => u.email === email && u.password === pass);
+        if(user) {
+          currentUser = user;
+          document.getElementById('landingPage').classList.add('hidden-page');
+          document.getElementById('authContainer').classList.add('hidden-page');
+          document.getElementById('dashboardPage').classList.remove('hidden-page');
+          renderDashboard();
+        } else alert('Invalid credentials or user not found');
+      });
+      document.getElementById('switchToSignup')?.addEventListener('click', () => showAuthForm('signup'));
+    } else {
+      authDiv.innerHTML = `<h2>Create Account</h2>
+      <div class="form-group"><label>Email</label><input type="email" id="signupEmail"></div>
+      <div class="form-group"><label>Phone Number</label><input type="tel" id="signupPhone"></div>
+      <div class="form-group"><label>Password</label><input type="password" id="signupPassword"></div>
+      <button id="doSignupBtn" class="btn-primary">Register</button>
+      <p>Already have account? <button id="switchToLogin" class="btn-outline">Login</button></p>`;
+      document.getElementById('doSignupBtn')?.addEventListener('click', () => {
+        const email = document.getElementById('signupEmail').value;
+        const phone = document.getElementById('signupPhone').value;
+        const pass = document.getElementById('signupPassword').value;
+        if(!email || !phone || !pass) return alert("All fields required");
+        if(users.find(u=>u.email===email)) return alert("Email exists");
+        const newUser = { email, phone, password: pass, isAdmin: email === 'admin@pesapap.co.ke' };
+        users.push(newUser);
+        saveData();
+        alert('Account created! Please login.');
+        showAuthForm('login');
+      });
+      document.getElementById('switchToLogin')?.addEventListener('click', () => showAuthForm('login'));
+    }
+    document.getElementById('authContainer').classList.remove('hidden-page');
+    document.getElementById('landingPage').classList.add('hidden-page');
+    document.getElementById('dashboardPage').classList.add('hidden-page');
+  }
+
+  // Logout
+  function logout() {
+    currentUser = null;
+    document.getElementById('dashboardPage').classList.add('hidden-page');
+    document.getElementById('landingPage').classList.remove('hidden-page');
+    document.getElementById('authContainer').classList.add('hidden-page');
+  }
+
+  // Navigation & Event binding
+  document.getElementById('navLoginBtn').addEventListener('click', () => showAuthForm('login'));
+  document.getElementById('navSignupBtn').addEventListener('click', () => showAuthForm('signup'));
+  document.getElementById('heroStartBtn').addEventListener('click', () => showAuthForm('signup'));
+  document.getElementById('heroLoginBtn').addEventListener('click', () => showAuthForm('login'));
+  document.getElementById('logoutBtnDashboard')?.addEventListener('click', logout);
+  document.getElementById('calcAmount')?.addEventListener('input', updateCalculator);
+  document.getElementById('submitPaymentBtn')?.addEventListener('click', () => {
+    const amount = parseFloat(document.getElementById('calcAmount').value);
+    const fileInput = document.getElementById('paymentProof');
+    if(!fileInput.files.length) return alert("Please select payment screenshot");
+    submitPaymentProof(amount, fileInput.files[0]);
+  });
+  document.getElementById('updateTillAdminBtn')?.addEventListener('click', () => {
+    if(currentUser && currentUser.email === 'admin@pesapap.co.ke') {
+      const newTill = document.getElementById('adminTillInput').value;
+      if(newTill) { platformTill = newTill; localStorage.setItem('pesapap_till', newTill); document.getElementById('tillNumberDisplay').innerText = platformTill; alert("Till number updated"); renderDashboard(); }
+    } else alert("Admin only");
+  });
+
+  // Init admin account if none
+  if(!users.find(u=>u.email === 'admin@pesapap.co.ke')) {
+    users.push({ email: 'admin@pesapap.co.ke', phone: '254107671832', password: 'admin123', isAdmin: true });
+    saveData();
+  }
+  updateCalculator();
+</script>
+</body>
+</html>
